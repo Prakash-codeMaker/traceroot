@@ -1210,7 +1210,7 @@ class TestInternalTraceIngest:
         monkeypatch.setattr(settings.ingest, "max_spans", 1)
         response = client.post(
             path,
-            content=_otlp_body(extra_trace_ids=(b"\\xcd" * 16,)),
+            content=_otlp_body(extra_trace_ids=(b"\xcd" * 16,)),
             headers={"X-Internal-Secret": secret},
         )
         assert response.status_code == 413
